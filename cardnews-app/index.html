@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="블로그 URL 또는 본문을 카드뉴스로 자동 구성하고 PNG·ZIP으로 저장하는 PC 웹앱" />
+  <meta name="description" content="블로그 URL 또는 본문을 카드뉴스로 자동 구성하고 사진을 넣어 PNG·ZIP으로 저장하는 PC 웹앱" />
   <title>Blog2Card | 블로그 카드뉴스 메이커</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,20 +11,152 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="topbar"><div class="brand"><span class="brand-mark">B2C</span><div><strong>Blog2Card</strong><small>블로그 카드뉴스 메이커</small></div></div><div class="top-actions"><span id="saveState" class="save-state">자동 저장됨</span><button id="resetBtn" class="button ghost" type="button">새 프로젝트</button><button id="downloadAllBtn" class="button primary" type="button">전체 ZIP 다운로드</button></div></header>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">B2C</span>
+      <div><strong>Blog2Card</strong><small>블로그 카드뉴스 메이커</small></div>
+    </div>
+    <div class="top-actions">
+      <span id="saveState" class="save-state">자동 저장됨</span>
+      <button id="resetBtn" class="button ghost" type="button">새 프로젝트</button>
+      <button id="downloadAllBtn" class="button primary" type="button">전체 ZIP 다운로드</button>
+    </div>
+  </header>
+
   <main class="workspace">
-    <aside class="panel input-panel"><div class="panel-header"><div><span class="step">01</span><h1>콘텐츠 가져오기</h1></div><p>URL 자동 분석이 제한되면 본문 붙여넣기를 사용하세요.</p></div>
-      <section class="control-group"><label for="blogUrl">블로그 URL</label><div class="input-row"><input id="blogUrl" type="url" placeholder="https://example.com/blog-post" autocomplete="url" /><button id="fetchBtn" class="button dark" type="button">URL 분석</button></div><div class="helper">브라우저 보안 정책(CORS)에 따라 일부 사이트는 자동 불러오기가 차단될 수 있습니다.</div></section>
+    <aside class="panel input-panel">
+      <div class="panel-header">
+        <div><span class="step">01</span><h1>콘텐츠 가져오기</h1></div>
+        <p>URL 자동 분석이 제한되면 본문 붙여넣기를 사용하세요.</p>
+      </div>
+
+      <section class="control-group">
+        <label for="blogUrl">블로그 URL</label>
+        <div class="input-row">
+          <input id="blogUrl" type="url" placeholder="https://example.com/blog-post" autocomplete="url" />
+          <button id="fetchBtn" class="button dark" type="button">URL 분석</button>
+        </div>
+        <div class="helper">브라우저 보안 정책(CORS)에 따라 일부 사이트는 자동 불러오기가 차단될 수 있습니다.</div>
+      </section>
+
       <div class="divider"><span>또는</span></div>
-      <section class="control-group"><label for="sourceTitle">글 제목</label><input id="sourceTitle" type="text" placeholder="카드뉴스 메인 제목" /></section>
-      <section class="control-group grow"><label for="sourceText">본문 직접 붙여넣기</label><textarea id="sourceText" placeholder="블로그 본문을 붙여넣으세요. 문단과 소제목을 분석해 카드별 핵심 문장으로 정리합니다."></textarea><div class="text-meta"><span id="charCount">0자</span><button id="sampleBtn" type="button" class="text-button">샘플 불러오기</button></div></section>
-      <section class="settings-grid"><div class="control-group compact"><label for="cardCount">카드 수</label><select id="cardCount"><option>5</option><option selected>7</option><option>9</option><option>10</option></select></div><div class="control-group compact"><label for="tone">문체</label><select id="tone"><option value="informative">정보형</option><option value="friendly">친근형</option><option value="bold">강조형</option></select></div></section>
-      <button id="generateBtn" class="button generate" type="button"><span>✦</span> 카드뉴스 자동 생성</button><div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <section class="control-group">
+        <label for="sourceTitle">글 제목</label>
+        <input id="sourceTitle" type="text" placeholder="카드뉴스 메인 제목" />
+      </section>
+
+      <section class="control-group grow">
+        <label for="sourceText">본문 직접 붙여넣기</label>
+        <textarea id="sourceText" placeholder="블로그 본문을 붙여넣으세요. 문단과 소제목을 분석해 카드별 핵심 문장으로 정리합니다."></textarea>
+        <div class="text-meta"><span id="charCount">0자</span><button id="sampleBtn" type="button" class="text-button">샘플 불러오기</button></div>
+      </section>
+
+      <section class="settings-grid">
+        <div class="control-group compact">
+          <label for="cardCount">카드 수</label>
+          <select id="cardCount"><option>5</option><option selected>7</option><option>9</option><option>10</option></select>
+        </div>
+        <div class="control-group compact">
+          <label for="tone">문체</label>
+          <select id="tone"><option value="informative">정보형</option><option value="friendly">친근형</option><option value="bold">강조형</option></select>
+        </div>
+      </section>
+
+      <button id="generateBtn" class="button generate" type="button"><span>✦</span> 카드뉴스 자동 생성</button>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
     </aside>
-    <section class="canvas-panel"><div class="canvas-toolbar"><div><span class="step">02</span><h2>미리보기</h2></div><div class="toolbar-controls"><label>비율<select id="ratio"><option value="square">1:1 정사각형</option><option value="portrait">4:5 세로형</option><option value="story">9:16 스토리</option></select></label><label>확대<input id="zoom" type="range" min="45" max="100" value="66" /><span id="zoomValue">66%</span></label></div></div><div id="emptyState" class="empty-state"><div class="empty-visual"><span>✦</span><span>Aa</span><span>▧</span></div><h3>본문을 입력하면 카드뉴스가 여기에 생성됩니다</h3><p>생성 후 각 카드를 클릭해 문구를 직접 수정할 수 있습니다.</p></div><div id="cardStage" class="card-stage hidden"></div></section>
-    <aside class="panel design-panel"><div class="panel-header"><div><span class="step">03</span><h2>디자인</h2></div><p>브랜드에 맞게 테마와 표시 요소를 조정하세요.</p></div><section class="control-group"><label>테마</label><div id="themeList" class="theme-list"><button class="theme active" data-theme="midnight"><i></i><span>미드나이트</span></button><button class="theme" data-theme="paper"><i></i><span>페이퍼</span></button><button class="theme" data-theme="forest"><i></i><span>포레스트</span></button><button class="theme" data-theme="coral"><i></i><span>코랄</span></button><button class="theme" data-theme="lavender"><i></i><span>라벤더</span></button><button class="theme" data-theme="mono"><i></i><span>모노</span></button></div></section><section class="control-group"><label for="brandName">브랜드명</label><input id="brandName" type="text" value="DimeComm" maxlength="30" /></section><section class="control-group"><label for="fontScale">글자 크기</label><input id="fontScale" type="range" min="85" max="120" value="100" /></section><section class="toggle-list"><label><span>카드 번호 표시</span><input id="showNumber" type="checkbox" checked /><i></i></label><label><span>출처 URL 표시</span><input id="showSource" type="checkbox" checked /><i></i></label><label><span>장식 요소 표시</span><input id="showDecor" type="checkbox" checked /><i></i></label></section><div class="edit-note"><strong>편집 방법</strong><p>미리보기 카드의 제목과 본문을 클릭하면 바로 수정할 수 있습니다.</p></div><button id="downloadCurrentBtn" class="button secondary" type="button">선택 카드 PNG 다운로드</button></aside>
+
+    <section class="canvas-panel">
+      <div class="canvas-toolbar">
+        <div><span class="step">02</span><h2>미리보기</h2></div>
+        <div class="toolbar-controls">
+          <label>비율<select id="ratio"><option value="square">1:1 정사각형</option><option value="portrait">4:5 세로형</option><option value="story">9:16 스토리</option></select></label>
+          <label>확대<input id="zoom" type="range" min="45" max="100" value="66" /><span id="zoomValue">66%</span></label>
+        </div>
+      </div>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-visual"><span>✦</span><span>Aa</span><span>▧</span></div>
+        <h3>본문을 입력하면 카드뉴스가 여기에 생성됩니다</h3>
+        <p>생성 후 카드를 선택해 문구와 사진을 직접 편집할 수 있습니다.</p>
+      </div>
+      <div id="cardStage" class="card-stage hidden"></div>
+    </section>
+
+    <aside class="panel design-panel">
+      <div class="panel-header">
+        <div><span class="step">03</span><h2>디자인</h2></div>
+        <p>선택한 카드에 사진을 넣고 테마와 표시 요소를 조정하세요.</p>
+      </div>
+
+      <section class="control-group">
+        <label>테마</label>
+        <div id="themeList" class="theme-list">
+          <button class="theme active" data-theme="midnight"><i></i><span>미드나이트</span></button>
+          <button class="theme" data-theme="paper"><i></i><span>페이퍼</span></button>
+          <button class="theme" data-theme="forest"><i></i><span>포레스트</span></button>
+          <button class="theme" data-theme="coral"><i></i><span>코랄</span></button>
+          <button class="theme" data-theme="lavender"><i></i><span>라벤더</span></button>
+          <button class="theme" data-theme="mono"><i></i><span>모노</span></button>
+        </div>
+      </section>
+
+      <section class="control-group">
+        <label for="brandName">브랜드명</label>
+        <input id="brandName" type="text" value="DimeComm" maxlength="30" />
+      </section>
+
+      <section class="control-group">
+        <label for="fontScale">글자 크기</label>
+        <input id="fontScale" type="range" min="85" max="120" value="100" />
+      </section>
+
+      <section class="control-group image-control">
+        <div class="control-heading">
+          <label>선택 카드 사진</label>
+          <span id="selectedCardLabel">카드 없음</span>
+        </div>
+        <input id="imageUpload" class="visually-hidden" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+        <button id="imageUploadBtn" class="image-dropzone" type="button">
+          <span class="upload-icon">＋</span>
+          <strong>사진 선택</strong>
+          <small>JPG·PNG·WEBP, 최대 12MB</small>
+        </button>
+        <div id="imagePreviewBox" class="image-preview-box hidden">
+          <img id="imagePreview" alt="선택 카드 이미지 미리보기" />
+        </div>
+        <div class="image-action-row">
+          <button id="applyImageAllBtn" class="button mini ghost" type="button" disabled>모든 카드에 적용</button>
+          <button id="removeImageBtn" class="button mini danger" type="button" disabled>사진 제거</button>
+        </div>
+        <div class="settings-grid image-settings">
+          <div class="control-group compact">
+            <label for="imageLayout">배치</label>
+            <select id="imageLayout" disabled><option value="top">상단 이미지형</option><option value="background">배경 이미지형</option></select>
+          </div>
+          <div class="control-group compact">
+            <label for="imagePosition">초점</label>
+            <select id="imagePosition" disabled><option value="center">가운데</option><option value="top">위쪽</option><option value="bottom">아래쪽</option></select>
+          </div>
+        </div>
+        <div class="control-group compact image-dim-control">
+          <label for="imageDim">배경 어둡기 <span id="imageDimValue">38%</span></label>
+          <input id="imageDim" type="range" min="0" max="75" value="38" disabled />
+        </div>
+      </section>
+
+      <section class="toggle-list">
+        <label><span>카드 번호 표시</span><input id="showNumber" type="checkbox" checked /><i></i></label>
+        <label><span>출처 URL 표시</span><input id="showSource" type="checkbox" checked /><i></i></label>
+        <label><span>장식 요소 표시</span><input id="showDecor" type="checkbox" checked /><i></i></label>
+      </section>
+
+      <div class="edit-note"><strong>편집 방법</strong><p>카드를 선택한 뒤 사진을 넣으세요. 제목과 본문은 카드에서 바로 수정할 수 있습니다.</p></div>
+      <button id="downloadCurrentBtn" class="button secondary" type="button">선택 카드 PNG 다운로드</button>
+    </aside>
   </main>
-  <footer>모든 처리는 현재 브라우저에서 진행됩니다. 입력한 본문은 외부 서버에 저장되지 않습니다.</footer>
+
+  <footer>모든 처리는 현재 브라우저에서 진행됩니다. 입력한 본문과 사진은 외부 서버에 저장되지 않습니다.</footer>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <script src="app.js"></script>
